@@ -84,34 +84,29 @@ void LEANGL_Buffer_Set(void *buf, uint32_t buf_size, uint8_t use_double_buf) {
                            : (uint8_t *)0;
 }
 
-uint8_t *LEANGL_Get_Buf() {
+uint8_t *LEANGL_Get_Buf(void) {
     return buffer.buffer[s_active];
 }
 
-void LEANGL_Buf_Ready() {
+void LEANGL_Buf_Ready(void) {
 #if LEANGL_FLUSH_ASYNC
-    uint8_t i;
-    uint8_t oldest = 0xFF;
-    uint32_t oldest_seq = 0;
+    uint8_t oldest;
 
     /* 完成顺序与发起顺序一致，所以“最早发起且仍在发送”的那块就是本次完成的。 */
-    for (i = 0; i < 2; i++) {
-        if (s_flight[i] != 0 &&
-            (oldest == 0xFF || s_flight[i] < oldest_seq)) {
-            oldest = i;
-            oldest_seq = s_flight[i];
-        }
-    }
-
-    if (oldest == 0xFF)
+    if (s_flight[0] == 0 && s_flight[1] == 0)
         return;
+
+    if (s_flight[0] != 0 && (s_flight[1] == 0 || s_flight[0] < s_flight[1]))
+        oldest = 0;
+    else
+        oldest = 1;
 
     s_flight[oldest] = 0;
     buffer.busy[oldest] = 0;
 #endif
 }
 
-uint8_t LEANGL_Buf_Is_Ready() {
+uint8_t LEANGL_Buf_Is_Ready(void) {
     return (uint8_t)!buffer.busy[s_active];
 }
 

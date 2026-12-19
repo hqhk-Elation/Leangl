@@ -127,19 +127,11 @@ void LEANGL_Fill_Rect(const LEANGL_Rect_t *rect, LEANGL_Color_t color) {
     if (base == NULL)
         return;
 
-    /* 填充整个矩形都用同一个颜色，先把它的字节形态算好再逐像素拷贝。
-       原来是每个像素都调用一次 LEANGL_Pixel_Write()，其中的移位与字节序
-       分支虽然会被优化，但把结果提到循环外总是更省。 */
+    /* 整个矩形同色：先算出像素的字节形态，循环内只做拷贝，避免逐像素重复移位。 */
     {
         uint8_t px[LEANGL_COLOR_BYTES];
 
-#if LEANGL_COLOR_FORMAT_RGB565
-        LEANGL_RGB565_To_Bytes(px, (uint16_t)color);
-#else
-        px[0] = (uint8_t)(color >> 16);
-        px[1] = (uint8_t)(color >> 8);
-        px[2] = (uint8_t)(color);
-#endif
+        LEANGL_Pixel_Write(px, color);
 
         for (y = y1; y <= y2; y++) {
             uint8_t *p = base + (uint32_t)y * stride +

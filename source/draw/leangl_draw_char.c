@@ -171,11 +171,6 @@ void LEANGL_Draw_Char(uint16_t x, uint16_t y, LEANGL_CodePoint_t ch) {
 /** @brief 省略号占用的字符数。 */
 #define ELLIPSIS_COUNT 3u
 
-/** @brief 取 '.' 的宽度；字体里没有 '.' 时返回 0（表示不支持省略号）。 */
-static uint16_t ellipsis_dot_width(void) {
-    return LEANGL_Char_Size((LEANGL_CodePoint_t)ELLIPSIS_CHAR).w;
-}
-
 /**
  * @brief 计算一行文本（到 '\n' 或结尾）的总宽度。
  *
@@ -230,7 +225,7 @@ uint16_t LEANGL_Draw_Text_Line(const char *text, const LEANGL_Text_Line_t *opt) 
         uint32_t avail = (uint32_t)opt->clip_x2 - opt->clip_x1 + 1u;
 
         if (opt->ellipsis && (uint32_t)total > avail) {
-            dot_w = ellipsis_dot_width();
+            dot_w = LEANGL_Char_Size((LEANGL_CodePoint_t)ELLIPSIS_CHAR).w;
             /* 连三个点都放不下时退化为纯裁剪，免得画出一串残缺的点。 */
             if (dot_w != 0 && (uint32_t)dot_w * ELLIPSIS_COUNT < avail)
                 use_dots = 1;

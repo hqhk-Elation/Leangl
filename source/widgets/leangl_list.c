@@ -126,8 +126,10 @@ static void list_draw(LEANGL_Widget_t *w) {
         return;
 
     line_h = list_line_h(list);
-    rows = list_visible_rows(list);
-    if (line_h == 0 || rows == 0)
+    if (line_h == 0)
+        return;
+    rows = (uint16_t)(((uint32_t)area.y2 - area.y1 + 1u) / line_h);
+    if (rows == 0)
         return;
 
     /* 绘制路径只读 top —— top 已在 Set_Selected / Set_Line_Height /

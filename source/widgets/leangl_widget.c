@@ -89,14 +89,7 @@ void LEANGL_Widget_Init(LEANGL_Widget_t *w, const LEANGL_Rect_t *area,
     if (w == NULL)
         return;
 
-    if (area != NULL) {
-        w->area = *area;
-    } else {
-        w->area.x1 = 0;
-        w->area.y1 = 0;
-        w->area.x2 = 0;
-        w->area.y2 = 0;
-    }
+    w->area = (area != NULL) ? *area : (LEANGL_Rect_t){0, 0, 0, 0};
 
     w->visible = 1;
     w->draw_cb = draw_cb;

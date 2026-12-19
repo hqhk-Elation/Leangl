@@ -112,12 +112,13 @@ static uint16_t scroll_period(LEANGL_Scroll_Label_t *sl) {
  * 一旦需要滚动，周期才按“文本 + 间隙”计算，于是末尾自然留出空隙再接开头。
  */
 static uint8_t scroll_should_move(LEANGL_Scroll_Label_t *sl) {
+    uint16_t area_w;
+
     if (sl->text == NULL || sl->step == 0)
         return 0;
-    if (scroll_area_w(sl) == 0)
-        return 0;
 
-    return (uint8_t)(scroll_text_width(sl) > scroll_area_w(sl));
+    area_w = scroll_area_w(sl);
+    return (uint8_t)(area_w != 0 && scroll_text_width(sl) > area_w);
 }
 
 /* ------------------------------------------------------------------ */

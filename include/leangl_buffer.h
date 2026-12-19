@@ -75,7 +75,7 @@ void LEANGL_Buffer_Set(void *buf, uint32_t buf_size, uint8_t use_double_buf);
  * @note 本函数不检查忙标志，返回的缓冲区仍可能处于发送中；写入前可用
  *       LEANGL_Buf_Is_Ready() 确认。
  */
-uint8_t *LEANGL_Get_Buf();
+uint8_t *LEANGL_Get_Buf(void);
 
 /**
  * @brief 通知库：已交给硬件的缓冲区发送完毕。
@@ -89,7 +89,7 @@ uint8_t *LEANGL_Get_Buf();
  * @note 完成顺序必须与 LEANGL_Flush_Buf() 的发起顺序一致（单通道 DMA 天然
  *       如此）。若连续发起两次传输却只调用一次本函数，另一块仍会停留在忙状态。
  */
-void LEANGL_Buf_Ready();
+void LEANGL_Buf_Ready(void);
 
 /**
  * @brief 查询当前活动缓冲区是否空闲。
@@ -97,7 +97,7 @@ void LEANGL_Buf_Ready();
  * @return 1 表示活动缓冲区未处于发送中，可以继续绘制或发起下一次刷新；
  *         0 表示它仍在等待 LEANGL_Buf_Ready()（只有异步模式才会出现）。
  */
-uint8_t LEANGL_Buf_Is_Ready();
+uint8_t LEANGL_Buf_Is_Ready(void);
 
 /**
  * @brief 把活动缓冲区中的一段像素行发送到显示屏。
