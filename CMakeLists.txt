@@ -58,7 +58,7 @@ option(LEANGL_WARNINGS
     ON)
 
 set(LEANGL_FLUSH_ASYNC "" CACHE STRING
-    "覆盖 leanGL_conf.h 中的 LEANGL_FLUSH_ASYNC：0=阻塞式，1=异步 DMA；留空表示由头文件决定")
+    "覆盖 leangl_conf.h 中的 LEANGL_FLUSH_ASYNC：0=阻塞式，1=异步 DMA；留空表示由头文件决定")
 set_property(CACHE LEANGL_FLUSH_ASYNC PROPERTY STRINGS "" 0 1)
 
 # 测试程序用主机 ABI，交叉编译目录里构建必然失败。尽早拦下来，
@@ -128,8 +128,9 @@ set(LEANGL_SOURCES
 list(TRANSFORM LEANGL_SOURCES PREPEND "${CMAKE_CURRENT_SOURCE_DIR}/")
 
 set(LEANGL_PUBLIC_HEADERS
-    leanGL.h
-    leanGL_conf.h
+    leangl.h
+    leangl_conf.h
+
     include/leangl_port.h
     include/leangl_types.h
     include/leangl_font.h
@@ -147,6 +148,7 @@ set(LEANGL_PUBLIC_HEADERS
     include/leangl_colors.h
     include/leangl_internal.h
 )
+list(TRANSFORM LEANGL_PUBLIC_HEADERS PREPEND "${CMAKE_CURRENT_SOURCE_DIR}/")
 
 # ---------------------------------------------------------------------
 # 公共编译设置
@@ -168,7 +170,7 @@ endfunction()
 # ---------------------------------------------------------------------
 # 头文件目标
 #
-# 构建树里同时需要仓库根（leanGL_conf.h、leanGL.h）与 include/；
+# 构建树里同时需要仓库根（leangl_conf.h、leangl.h）与 include/；
 # 安装后两者都被摊平到同一个 include 目录下。
 # ---------------------------------------------------------------------
 add_library(leanGL_headers INTERFACE)
@@ -215,7 +217,7 @@ if(LEANGL_INSTALL)
 
     # 头文件摊平安装到 <prefix>/include，与 target_include_directories 的
     # INSTALL_INTERFACE 对应。
-    install(FILES leanGL.h leanGL_conf.h DESTINATION ${CMAKE_INSTALL_INCLUDEDIR})
+    install(FILES leangl.h leangl_conf.h DESTINATION ${CMAKE_INSTALL_INCLUDEDIR})
     install(DIRECTORY include/ DESTINATION ${CMAKE_INSTALL_INCLUDEDIR})
 
     install(EXPORT LeanGLTargets

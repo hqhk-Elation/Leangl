@@ -171,7 +171,7 @@ add_subdirectory(path/to/LeanGL)
 ```
 
 ```c
-/* ③ 改 leanlg_conf.h 里的默认值，适合整个工程统一用一种模式 */
+/* ③ 改 leangl_conf.h 里的默认值，适合整个工程统一用一种模式 */
 #define LEANGL_FLUSH_ASYNC 1
 ```
 
@@ -336,8 +336,8 @@ verbose = 0
 LeanGL/
 ├── CMakeLists.txt              # 唯一构建入口
 ├── CMakePresets.json           # host / host-release / riscv / riscv-debug
-├── leanlg.h                    # 公共接口总入口
-├── leanlg_conf.h               # 编译期配置
+├── leangl.h                    # 公共接口总入口
+├── leangl_conf.h               # 编译期配置
 ├── cmake/
 │   ├── toolchain-riscv-none-embed.cmake
 │   └── LeanGLConfig.cmake.in
